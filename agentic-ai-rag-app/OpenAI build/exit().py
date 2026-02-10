@@ -1,0 +1,2 @@
+exit()
+pip install pydantic

@@ -1,0 +1,71 @@
+# Function: A function is a block of organised, reusable code that performs a single, related action. It helps break down large problems into smaller, manageable parts
+#syntax
+def function_name(Parameter1, Parameter2,...)
+""" Docsting: A brief description of what the function does"""
+# code block (body of the function)
+return result or value
+
+def function_name(arg1, arg2,..., argN):
+    # Function's code goes here...
+    pass
+
+""" In the above example, you use a pass statement. This kind of statement is useful when you need a placeholder statement in your code to 
+make it syntactically correct, but you don’t need to perform any action. pass statements are also known as the null operation because 
+they don’t perform any action."""
+
+
+def greet(name):
+    """This function greets the person passed in as a parameter"""
+    print(f"Hello, {name}!")
+#calling the function
+greet("Alice")
+# In this example, name is a parameter (a variable placeholder in the definition) and Alice is the argument (the actual value passed to the function).
+
+# Parameters and arguements
+# functions can take inputs (parameters) which are specified inside the parentheses.
+#functions with no parameters
+def welcome_message():
+    """This function prints a welcome message"""
+    print("Welcome to the Python programming world!")
+welcome_message()
+
+#functions with multiple parameters
+def calculate_mean(data_list, weight):
+    """This function calculates the weighted mean of a list of numbers"""
+    return sum(data_list) / len(data_list) * weight
+mean_value = calculate_mean([10, 20, 30], 1.5)
+print(f"The weighted mean is: {mean_value}")
+
+# Return Values
+# The return statement is used to send a result back from a function to the place where it was called. This is crusiial becuase it allows you to store the 
+# function's ouput in a variable and use it in subsequent code.
+
+# returning a single value
+def square(number):
+    """This function returns the square of a number"""
+    squared_value = number * number
+    return squared_value
+
+result = square(5)
+print(f"The square of 5 is: {result}")
+
+# returning multiple values (( as a tuple))
+def analyse_data(data):
+    """ This function return the min and max value of a list of numbers"""
+    min_value = min(data)
+    max_value = max(data)
+    return min_value, max_value
+#calling the function and unpacking the returned tuple
+my_data = [3, 1, 4, 1, 5, 9, 2, 6, 5]
+minimum, maximum = analyse_data(my_data) # tuple unpacking
+print(f"Minimum: {minimum}, Maximum: {maximum}")
+# In this example, the function analyse_data returns two values, which are then unpacked into the variables minimum and maximum.
+
+# Functions without an explicit return statement
+# if a function does not include a return statement (or if you use return with out a value), it returns None by default.
+def log_process(step):
+    """This function logs the current process step"""
+    print(f"Processing step: {step}")
+output = log_process("Data Cleaning")
+print(f"The output of log_process is: {output}")
+# In this case, the function log_process does not return any value, so when we print output, it shows None.

@@ -1,0 +1,30 @@
+{
+  "name": "agentic-ai-rag-app",
+  "version": "1.0.0",
+  "description": "An agentic AI application that uses retrieval-augmented generation to assist customers with policy inquiries.",
+  "main": "src/app.ts",
+  "scripts": {
+    "start": "ts-node src/app.ts",
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "axios": "^0.21.1",
+    "typescript": "^4.4.3"
+  },
+  "devDependencies": {
+    "ts-node": "^10.0.0",
+    "jest": "^27.0.0",
+    "@types/jest": "^27.0.0",
+    "@types/express": "^4.17.13"
+  },
+  "keywords": [
+    "AI",
+    "retrieval",
+    "policies",
+    "customer service"
+  ],
+  "author": "Mohd Rezaie",
+  "license": "MIT"
+}

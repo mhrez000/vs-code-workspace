@@ -1,0 +1,6 @@
+langchain
+langchain-core
+langchain-ollama
+sentence-transformers
+streamlit
+ollama  # Make sure it's installed and running with the right model

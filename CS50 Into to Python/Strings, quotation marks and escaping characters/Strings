@@ -1,0 +1,46 @@
+#Strings : Are sequences of characters used to record text information.
+# Single quotes : ' '
+single_quoted_string = 'Hello, World!'
+print(single_quoted_string)
+
+# Double quotes : " "
+double_quoted_string = "Hello, World!"
+print(double_quoted_string) 
+print('she said, "Hello!"')  # Using double quotes inside single quotes
+
+# Triple quotes : ''' ''' or """ """
+documentation = """ This is a multi-line string.
+It can span multiple lines."""
+print(documentation)
+
+
+
+# Escaping characters : Using backslash (\) to include special characters Using backslash tells python to treat a special character as a literal character within a string.
+
+#use single qutoes but need an apostrophe inside
+apostrophe_string = 'It\'s a beautiful day!'
+print(apostrophe_string)
+#use double quotes but need double quotes inside
+quote_string = "He said, \"Hello!\""
+print(quote_string)
+
+"""          Common special escape sequences:
+\n : New line    creates a new line
+\t : Tab         adds a tab space
+\\ : Backslash   adds a backslash character
+\' : Single quote adds a single quote character
+\" : Double quote adds a double quote character
+"""
+# Example of escape sequences
+print("Header\tValue\n----\t----")
+print("mean\t25.5")
+
+
+# Raw Strings for paths and regex : Prefixing a string with r or R tells Python to treat backslashes as literal characters and not as escape characters.
+# A raw string is a prefix with the letter r or R before the opening quotation mark. This is particularly useful for file paths and regular expressions where backslashes are common.
+#normal string (bad for windows paths
+normal_path = "C:\new_data\file.csv" # The \n  will be treated as a new line and \f will be treated as escape sequences
+print(normal_path)  # This may not print as expected due to escape sequences
+#raw string (good for windows paths)
+Path = r"C:\new_data\file.csv"  # The backslashes are treated literally
+print(Path)  # This will print the path correctly

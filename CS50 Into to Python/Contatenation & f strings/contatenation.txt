@@ -1,0 +1,56 @@
+# Using the (+) Operator 
+first = "Data"
+Last = "Scientist"
+full_name = first + ' ' + Last
+print(full_name)  # Output: Data Scientist
+
+# The + operator only works with strings, to contatenate other data types, you need to convert them to strings first.
+version = 3.10
+print("python version: "+ version)  # This will raise a TypeError
+# TypeError: can only concatenate str (not "float") to str'
+print("python version: "+ str(version))  # Output: python version: 3.1
+
+                                                         # Using the .join() Method
+""" The .join() Method  is the most efficient way to concatenate multiple strings together. 
+It is especially useful when you have a list of strings that you want to join into a single string with a specific separator. 
+Syntax: 'delimiter_string'.join(iterable_of_strings)"""
+
+words = ["Data", "Science", "is", "fun"]
+sentence = ' '.join(words)
+print(sentence)  # Output: Data Science is fun
+
+# Joining with different delimiters
+csv_string = ','.join(words)
+print(csv_string)  # Output: Data,Science,is,fun    
+# Joining without any delimiter
+no_space_string = ''.join(words)
+print(no_space_string)  # Output: DataScienceisfun
+path_parts = ["data", "processed", "final_report.csv"]
+file_path = "/".join(path_parts)
+print(file_path)  # Output: data/processed/final_report.csv
+
+
+# Using f-strings (Formatted String Literals)
+""" f-strings, introduced in Python 3.6, provide a way to embed expressions inside string literals, using curly braces {}.
+f-strings are the current best practice for bombining variables and strings as they are reashble, concise and fast."""
+
+#F-strings implicitly handle the conversation of non-string types to strings (like numbers, dates or boolean values) which avoids the manual str() conversion.
+# Syntax: f"string with {variable} and {variable}"
+model_accuracy = 0.925
+features_count = 15
+report = f"Model achieved an accuracy of {model_accuracy:.0%} using {features_count} features."
+print(report)  # Output: Model achieved an accuracy of 0.925 using 15 features.
+
+# The real power of comes from formatting, inside the curly braces, you can specify format specifiers to control how the values are presented.
+"""Specifier	Description	Example	                                      Output
+  .2f	        Format as a float, rounded to 2 decimal places.	          f"{1/3:.2f}"	0.33
+   ,	        Use a comma as a thousands separator.	                  f"{1234567:,}"	1,234,567
+  %	            Format as a percentage.	                                  f"{0.75:.0%}"	75%
+<10	            Left-align the value within a width of 10 characters.	 `f"	{'Hello':<10} """
+
+p_value = 0.0001234
+sample_size = 500000
+results = f"""--- Analysis results -----
+p-value(scientific notation): {p_value:.2e}
+sample size with comma: {sample_size:,}"""
+print(results)

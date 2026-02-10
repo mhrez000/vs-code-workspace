@@ -1,0 +1,70 @@
+Python documentations and explanations 
+
+Code Structure:
+In a broader sense, Python uses various symbols as delimiters to define the structure of your code:
+Parentheses (): Used for function calls, grouping expressions, and defining tuples.
+Square Brackets []: Used for defining lists, accessing elements by index, and defining list comprehensions.
+Curly Braces {}: Used for defining dictionaries and sets.
+Colons :: Used to mark the start of indented blocks (e.g., in if statements, for loops, function definitions).
+Triple Quotes """ or ''': Used to define multi-line strings or docstrings, effectively delimiting the string content.
+
+
+Print = print(*objects, sep=' ', end='\n', file=None, flush=False)
+The print() function in Python is used to output objects to a text stream, typically the console (standard output). Its signature, print(*objects, sep=' ', end='\n', file=None, flush=False), outlines its parameters:
+•	*objects: 
+This represents one or more objects that you want to print. The asterisk (*) indicates that print() can accept a variable number of positional arguments. These objects are converted to strings before being written to the output.
+•	sep=' ': 
+This is a keyword argument that specifies the separator string to be used between multiple objects when they are printed. By default, it is a single space character (' '). You can change this to any string you desire, including an empty string ('') or a comma (',').
+print("Hello", "World")		  # Output: Hello World
+print("Hello", "World", sep='-') 	  # Output: Hello-World
+
+•	end='\n': This is a keyword argument that specifies the string to be printed at the end of the output. By default, it is a newline character ('\n'), which causes subsequent print() calls to start on a new line. You can change this to any string, including an empty string ('') to keep subsequent output on the same line.
+print("Line 1")
+print("Line 2")
+    # Output:
+    # Line 1
+    # Line 2
+
+    print("Part 1", end=' ')
+    print("Part 2")
+    # Output: Part 1 Part 2
+
+•	file=None: This keyword argument specifies the file-like object where the output should be written. By default, file=None means the output goes to sys.stdout, which is typically your console. You can redirect the output to a file by providing a file object opened in write mode.
+        with open("output.txt", "w") as f:
+        print("This will be written to a file.", file=f)
+
+•	flush=False: This is a keyword argument that controls whether the output buffer is forcibly flushed. When flush=False (the default), output is buffered for efficiency and written to the destination (console or file) when the buffer is full, a newline character is encountered, or the program exits. Setting flush=True forces the buffer to be flushed immediately, ensuring that the output appears without delay. This is useful for real-time updates or when debugging.
+
+ 	 import time
+
+      for i in range(5):
+        print(i, end=' ', flush=True)
+        time.sleep(0.5)
+    # Output will appear immediately, number by number, with a half-second     delay between them.
+
+
+Input = input(prompt)
+The input() function in Python is a built-in function used to obtain user input from the console.
+•	prompt: An optional string that is displayed to the user as a message before they enter input. This prompts the user for specific information.
+
+Functionality:
+•	When input() is called, the program execution pauses and waits for the user to type something and press the Enter key.
+•	If a prompt is provided, it is displayed to the user before they enter their input.
+•	The text entered by the user (including any leading or trailing whitespace) is returned as a string value.
+•	This returned string value can then be assigned to a variable for further use within the program.
+
+Key Characteristics:
+•	Returns a string: 
+Regardless of what the user types (even if it appears to be a number), the input() function always returns a string. If numerical input is required, the returned string must be explicitly converted to an integer (int()) or a float (float()) using type conversion functions.
+Goal          Method                                             Example
+Integer    Use int()          age = int(input("Enter your age: "))
+Float        Use float()        price = float(input("Enter the price: "))
+String No conversion needed       city = input("Enter your city: ")
+•	Interactive: 
+It enables programs to interact with users during runtime, allowing for dynamic input and more engaging applications.
+name = input("Enter your name: ")
+print(f"Hello, {name}!")
+
+age_str = input("Enter your age: ")
+age = int(age_str) # Convert the input string to an integer
+print(f"You are {age} years old.")

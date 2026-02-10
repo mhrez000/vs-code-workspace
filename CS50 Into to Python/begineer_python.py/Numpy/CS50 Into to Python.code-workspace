@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../Strings, quotation marks and escaping characters"
+		},
+		{
+			"path": "../../functions & return values"
+		},
+		{
+			"path": "../../Conditions"
+		},
+		{
+			"path": "../../Pythonic membership check (in)"
+		}
+	],
+	"settings": {}
+}

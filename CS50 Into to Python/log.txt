@@ -1,0 +1,2 @@
+Data processing started.
+Processed list: [1, 2, 3, 4, 5]

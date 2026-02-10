@@ -1,0 +1,7 @@
+langchain
+langchain-ollama
+python-dotenv
+pydantic
+wikipedia
+langchain-community
+duckduckgo-search

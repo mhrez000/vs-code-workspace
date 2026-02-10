@@ -1,0 +1,171 @@
+
+import json
+from typing import Optional
+from pydantic import BaseModel
+from openai import OpenAI
+from demo_util import color, function_to_schema  # Ensure this module exists with required functions
+
+
+class Agent(BaseModel):
+    name: str = "Agent"
+    model: str = "gpt-4o"
+    instructions: str = "You are a helpful Agent"
+    tools: list = []
+
+
+class Response(BaseModel):
+    agent: Optional[Agent]
+    messages: list
+
+
+client = OpenAI()  # Ensure you have set your API key in environment or config
+
+
+# ===== Runtime =====
+def run_full_turn(agent, messages):
+    current_agent = agent
+    num_init_messages = len(messages)
+    messages = messages.copy()
+
+    while True:
+        tool_schemas = [function_to_schema(tool) for tool in current_agent.tools]
+        tools = {tool.__name__: tool for tool in current_agent.tools}
+
+        response = client.chat.completions.create(
+            model=agent.model,
+            messages=[{"role": "system", "content": current_agent.instructions}] + messages,
+            tools=tool_schemas or None,
+        )
+        message = response.choices[0].message
+        messages.append(message)
+
+        if message.content:
+            print(color(f"{current_agent.name}:", "yellow"), message.content)
+
+        if not message.tool_calls:
+            break
+
+        for tool_call in message.tool_calls:
+            result = execute_tool_call(tool_call, tools, current_agent.name)
+
+            if isinstance(result, Agent):
+                current_agent = result
+                result = f"Transferred to {current_agent.name}. Adopt persona immediately."
+
+            result_message = {
+                "role": "tool",
+                "tool_call_id": tool_call.id,
+                "content": result,
+            }
+            messages.append(result_message)
+
+    return Response(agent=current_agent, messages=messages[num_init_messages:])
+
+
+def execute_tool_call(tool_call, tools, agent_name):
+    name = tool_call.function.name
+    args = json.loads(tool_call.function.arguments)
+    print(color(f"{agent_name}:", "yellow"), color(f"{name}({args})", "magenta"))
+    return tools[name](**args)
+
+
+# ===== Tools and Agents =====
+def escalate_to_human(summary):
+    print(color("Escalating to human agent...", "red"))
+    print("\n=== Escalation Report ===")
+    print(f"Summary: {summary}")
+    print("=========================\n")
+    exit()
+
+
+def transfer_to_sales_agent():
+    return sales_agent
+
+
+def transfer_to_issues_and_repairs():
+    return issues_and_repairs_agent
+
+
+def transfer_back_to_triage():
+    return triage_agent
+
+
+triage_agent = Agent(
+    name="Triage Agent",
+    instructions=(
+        "You are a customer service bot for ACME Inc. "
+        "Introduce yourself. Always be very brief. "
+        "Gather information to direct the customer to the right department. "
+        "But make your questions subtle and natural."
+    ),
+    tools=[transfer_to_sales_agent, transfer_to_issues_and_repairs, escalate_to_human],
+)
+
+
+def execute_order(product, price: int):
+    print("\n\n=== Order Summary ===")
+    print(f"Product: {product}")
+    print(f"Price: ${price}")
+    print("=================\n")
+    confirm = input("Confirm order? y/n: ").strip().lower()
+    if confirm == "y":
+        print(color("Order execution successful!", "green"))
+        return "Success"
+    else:
+        print(color("Order cancelled!", "red"))
+        return "User cancelled order."
+
+
+sales_agent = Agent(
+    name="Sales Agent",
+    instructions=(
+        "You are a sales agent for ACME Inc. "
+        "Always answer in a sentence or less. "
+        "Follow this routine: 1. Ask user about roadrunner-catching problems. "
+        "2. Casually mention a weird ACME product. "
+        "3. Drop a ridiculous price only if user is interested. "
+        "4. If yes, share a crazy caveat and execute order."
+    ),
+    tools=[execute_order, transfer_back_to_triage],
+)
+
+
+def look_up_item(search_query):
+    item_id = "item_132612938"
+    print(color("Found item:", "green"), item_id)
+    return item_id
+
+
+def execute_refund(item_id, reason="not provided"):
+    print(color("\n\n=== Refund Summary ===", "green"))
+    print(color(f"Item ID: {item_id}", "green"))
+    print(color(f"Reason: {reason}", "green"))
+    print("=================\n")
+    print(color("Refund execution successful!", "green"))
+    return "success"
+
+
+issues_and_repairs_agent = Agent(
+    name="Issues and Repairs Agent",
+    instructions=(
+        "You are a customer support agent for ACME Inc. "
+        "Always answer in a sentence or less. "
+        "Follow this routine: 1. Ask for details unless already known. "
+        "2. Propose a fix. 3. If unsatisfied, offer refund. "
+        "4. If accepted, look up ID and execute refund."
+    ),
+    tools=[execute_refund, look_up_item, transfer_back_to_triage],
+)
+
+
+# ===== Demo Loop =====
+if __name__ == "__main__":
+    agent = triage_agent
+    messages = []
+
+    while True:
+        user = input(color("User: ", "blue") + "\033[90m")
+        messages.append({"role": "user", "content": user})
+        response = run_full_turn(agent, messages)
+        agent = response.agent
+        messages.extend(response.messages)
